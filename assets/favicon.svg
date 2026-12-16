@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="رایکا">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#13263c"/>
+      <stop offset="1" stop-color="#0c1a2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <path d="M24 46V18h11a9 9 0 0 1 0 18h-4.5l7.5 10h-6.2L24.5 34H29a5 5 0 0 0 0-10h-5v22z" fill="#e9a13a"/>
+</svg>

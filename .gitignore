@@ -1,0 +1,16 @@
+# سیستم
+.DS_Store
+Thumbs.db
+*.log
+
+# محیط و کلیدها — هرگز کامیت نکنید
+.env
+.env.*
+*.pem
+*.key
+
+# ابزارها
+node_modules/
+dist/
+build/
+.cache/
