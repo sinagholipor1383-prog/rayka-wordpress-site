@@ -1,171 +1,183 @@
-# رایکا — بسته تحویل سایت وردپرسی
+# Rayka
 
-این مخزن دو چیز دارد:
+A fast, RTL-first WordPress business theme for small technical service companies. Five page layouts, a Customizer-driven homepage, technical SEO and a spam-protected contact form — with no plugin dependencies.
 
-1. **`wordpress-theme/rayka/`** — قالب وردپرس کامل و آماده نصب (تحویل اصلی)
-2. **صفحه‌های `index.html`, `services.html`, ...** — نسخه نمایشی استاتیک از همان طراحی، برای دیدن ظاهر سایت بدون نصب وردپرس
+[![CI](https://github.com/sinagholipor1383-prog/rayka-wordpress-site/actions/workflows/ci.yml/badge.svg)](https://github.com/sinagholipor1383-prog/rayka-wordpress-site/actions/workflows/ci.yml)
+[![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL%202.0--or--later-blue.svg)](LICENSE)
 
 ---
 
-## ۱) نصب قالب روی وردپرس
+## Why this theme exists
 
-**روش سریع (پیشنهادی):**
+Most business themes sold for Persian sites are either loaded with a page builder, depend on a stack of paid plugins, or support RTL badly (Arabic font, left-to-right punctuation, Latin numerals inside a Persian sentence). Rayka is built the other way around: RTL is the design assumption, not a stylesheet patched on afterwards, and the features a small service business actually needs live in the theme rather than split across five plugins.
+
+It is deliberately small: two CSS/JS files, no jQuery, no external font request.
+
+## Features
+
+**Layout and content**
+- Homepage built in the Customizer: hero, statistics strip, four service cards, about block, four process steps, plus automatic sections for projects, testimonials and latest posts
+- Five page types: home, services, projects, blog, contact (`page-contact.php` template)
+- Two custom post types (`portfolio`, `testimonial`) and a `project_type` taxonomy
+- Optional sidebar widget area on posts
+- Comments, search, archive and 404 templates
+
+**Right-to-left and Persian**
+- `dir="rtl"` layout built from the start (spacing uses logical properties: `margin-inline`, `inset-inline`)
+- Vazirmatn self-hosted in three weights and preloaded — no request to Google Fonts
+- Jalali (Solar Hijri) calendar computed in PHP, no plugin
+- Persian numeral helper for dates and counters
+- Persian and Arabic digit normalisation on the contact form's phone field
+
+**Technical SEO (no plugin needed)**
+- `meta description` from the excerpt
+- Open Graph and Twitter Card tags
+- Structured data: `LocalBusiness` on the homepage, `BreadcrumbList` site-wide, `BlogPosting` on posts
+- Sitemap discovery appended to `robots.txt`
+- One `<h1>` per page, ordered headings
+- Steps aside automatically when Yoast, Rank Math, AIOSEO or SEOPress is active
+
+**Security**
+- Contact form: nonce-verified AJAX, server-side validation of every field, a whitelisted subject list, a server-side consent check, a honeypot, and per-IP rate limiting via transient
+- All output escaped (`esc_html`, `esc_attr`, `esc_url`), all input sanitised on the way in
+- The map embed allows `<iframe>` with an `https://` source only — no arbitrary HTML from the Customizer
+- JSON-LD printed with `JSON_HEX_TAG`, so a site name containing `</script>` cannot break out of the tag
+- Every include file guarded with an `ABSPATH` check
+
+**Performance and accessibility**
+- No jQuery; one small script
+- Font preloading with `font-display: swap`
+- Emoji script, theme block styles and the WP generator tag removed
+- Skip link, visible focus styles, `aria-expanded` on the menu toggle, `prefers-reduced-motion` respected
+
+## Requirements
+
+| | |
+|---|---|
+| WordPress | 6.0 or newer |
+| PHP | 7.4 or newer (tested to 8.3) |
+| Plugins | none required |
+| SSL | not required by the theme, recommended in production |
+
+## Installation
+
+### From a release ZIP (site owners)
+
+1. Download `rayka.zip` from the latest release.
+2. In WordPress: **Appearance → Themes → Add New → Upload Theme**, choose the ZIP, **Install Now**, then **Activate**.
+
+### From source (developers)
+
+```bash
+git clone https://github.com/sinagholipor1383-prog/rayka-wordpress-site.git
+cp -r rayka-wordpress-site/wordpress-theme/rayka /path/to/wp-content/themes/
+```
+
+Or build the ZIP yourself:
 
 ```bash
 cd wordpress-theme
-zip -r rayka.zip rayka
+zip -r ../rayka.zip rayka
 ```
 
-سپس در وردپرس: **نمایش → پوسته‌ها → افزودن → بارگذاری پوسته → انتخاب `rayka.zip` → اکنون فعال کن**
+### After activation
 
-> اگر وردپرس روی هاست فارسی (مثل cPanel) است، از همان بخش «بارگذاری افزونه/پوسته» فایل zip را آپلود کنید.
+1. **Create the pages.** Add five pages: Home, Services, Projects, Blog, Contact.
+   - Set the Contact page's *Template* to **Contact page** in the editor sidebar — the enquiry form only renders there.
+2. **Set the homepage.** *Settings → Reading → Your homepage displays → A static page*, and pick Home.
+3. **Create a menu.** *Appearance → Menus*, assign it to the **Primary** location.
+4. **Fill in your details.** *Appearance → Customize → Rayka Theme Settings*: phone, e-mail, address, working hours, map embed, hero copy, statistics, service cards and process steps.
 
-**روش FTP:** پوشه `rayka` را در `wp-content/themes/` کپی کنید و از پیشخوان فعالش کنید.
+> The theme ships **no** placeholder phone number. Until you enter one, the header button links to the contact page instead of dialling a wrong number.
 
-### پیش‌نیازها
-- وردپرس ۶.۰ یا بالاتر
-- PHP 7.4 یا بالاتر
-- هیچ افزونه‌ای لازم نیست (سئو و تاریخ شمسی داخل قالب پیاده شده‌اند)
+## Configuration
 
----
+Everything lives under **Appearance → Customize → Rayka Theme Settings**:
 
-## ۲) کارهایی که پس از فعال‌سازی باید انجام دهید
+| Panel | Controls |
+|---|---|
+| Contact details | Phone, form recipient e-mail, address, working hours, map iframe |
+| Call to action | Header button label and URL, footer blurb, default social-share image |
+| Hero | Eyebrow label, H1, intro text, about paragraph, response-time and satisfaction figures |
+| Statistics | Four number/label pairs (emptying one removes it) |
+| Service cards | Icon, title and text for four cards |
+| Process steps | Title and text for four steps |
 
-### الف) پنج صفحه بسازید (همان ۲ تا ۵ صفحه‌ای که خواسته شده)
+The server side is `inc/customizer.php`. Every setting has a sanitizer; the map field gets its own, allowing a `<iframe>` only when its `src` starts with `https://`.
 
-از **صفحه‌ها → افزودن جدید**:
+### Contact form delivery
 
-| عنوان صفحه | نامک (slug) | قالب صفحه |
-|---|---|---|
-| خانه | `home` | پیش‌فرض (صفحه اصلی) |
-| خدمات | `services` | پیش‌فرض |
-| نمونه‌کارها | `projects` | پیش‌فرض |
-| مقالات | `blog` | پیش‌فرض |
-| تماس با ما | `contact` | **صفحه تماس** |
+The form posts to `admin-ajax.php` and sends with `wp_mail()`. It goes to the e-mail set in the Customizer, or the site admin address when that is empty.
 
-سپس در **تنظیمات → خواندن**، «برگه اصلی» را روی صفحه **خانه** بگذارید.
+`wp_mail()` alone is unreliable on shared hosting — messages frequently land in spam. Install an SMTP plugin and point it at your host's mail server, or wire the form to a transactional provider.
 
-> برای صفحه «تماس با ما» حتماً از کادر «قالب» در ستون کنار ویرایشگر، قالب **«صفحه تماس»** را انتخاب کنید؛ فرم تماس فقط در این قالب کار می‌کند.
+### Editor (Gutenberg)
 
-### ب) فهرست صفحات را بسازید
-**نمایش → فهرست‌ها** → یک فهرست به نام «منو اصلی» بسازید، پنج صفحه بالا را به آن اضافه کنید و در «محل نمایش» گزینه **منوی اصلی** را انتخاب کنید.
+The theme loads `assets/editor.css`, so block content in the editor is styled close to its published appearance: fonts, heading scale, blockquote and image radius all match.
 
-### ج) اطلاعات واقعی خودتان را جایگزین کنید
-**نمایش → سفارشی‌سازی → تنظیمات قالب رایکا**:
-
-- **اطلاعات تماس** — تلفن، ایمیل، نشانی، ساعات کاری، کد embed نقشه
-- **دکمه فراخوان** — متن دکمه هدر و لینک آن
-- **بخش هیرو** — عنوان اصلی، متن و برچسب بالای صفحه اصلی
-- **آمار** — چهار عدد (سال تجربه، تعداد پروژه و …)
-- **کارت‌های خدمات** — عنوان، آیکن و توضیح چهار خدمت
-
-مقادیر فعلی (نام «رایکا»، شماره تلفن، نشانی) همه **نمونه** هستند و باید با اطلاعات واقعی کسب‌وکار جایگزین شوند.
-
-### د) نمونه‌کار و نظر مشتری
-- **نمونه‌کارها** یک نوع نوشته اختصاصی دارد؛ از منوی پیشخوان → نمونه‌کارها → افزودن. تصویر شاخص و «نوع پروژه» (دسته‌بندی) آن را تعیین کنید.
-- **نظرات مشتریان** از منوی «نظرات مشتریان» اضافه می‌شود؛ عنوان = نام و سمت، متن = خود نظر.
-
----
-
-## ۳) SSL (گواهی https)
-
-گواهی SSL از داخل کد قالب انجام نمی‌شود؛ روی هاست/سرور تنظیم می‌شود. سه راه رایج:
-
-**الف) هاست اشتراکی با cPanel یا DirectAdmin (رایج‌ترین حالت در ایران):**
-1. وارد cPanel شوید → بخش **SSL/TLS Status** یا **Let's Encrypt SSL**
-2. دامنه را تیک بزنید → **Run AutoSSL** بزنید
-3. چند دقیقه صبر کنید؛ گواهی خودکار نصب و تمدید می‌شود (رایگان)
-
-**ب) هاست اشتراکی بدون AutoSSL:**
-در cPanel → **Let's Encrypt** → دامنه را انتخاب و نصب کنید. اگر نبود، از هاستینگ بخواهید SSL رایگان فعال کند؛ معمولاً رایگان انجام می‌دهند.
-
-**ج) VPS / سرور اختصاصی با Nginx یا Apache:**
-```bash
-sudo apt install certbot
-sudo certbot --nginx -d example.com -d www.example.com
-```
-تمدید خودکار هر ۹۰ روز توسط `certbot renew` انجام می‌شود.
-
-**پس از نصب گواهی، دو کار الزامی:**
-1. در وردپرمسیر **تنظیمات → عمومی**، هر دو آدرس («آدرس وردپرس» و «آدرس سایت») را با `https://` بنویسید.
-2. یک افزونه ریدایرکت اجباری به https نصب کنید (مثل Really Simple SSL) — یا این چند خط را در `.htaccess` بگذارید:
-```apache
-RewriteEngine On
-RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
-```
-
-> سایت در حال حاضر روی پیش‌نمایش FreeMilk اجرا می‌شود که خودش https دارد؛ این مرحله فقط برای دامنه نهایی شما لازم است.
-
----
-
-## ۴) سئو — چه چیزهایی در قالب انجام شده و چه کارهایی با شماست
-
-### انجام‌شده داخل قالب (بدون افزونه)
-- تگ `title` خودکار و بهینه برای هر صفحه
-- توضیح متا (Meta Description) از چکیده هر نوشته
-- Open Graph و Twitter Card برای اشتراک در تلگرام/واتساپ
-- داده ساخت‌یافته **LocalBusiness** در صفحه اصلی (نام، تلفن، نشانی، ساعات کاری) — همین باعث می‌شود در نتایج گوگل و نقشه بهتر دیده شوید
-- داده ساخت‌یافته **ContactPage** در صفحه تماس و **Service** در صفحه خدمات
-- **مسیر راهنما (Breadcrumb)** با نشانه‌گذاری صحیح برای گوگل
-- یک `H1` در هر صفحه، سلسله‌مراتب درست عنوان‌ها
-- نشانی **canonical** برای جلوگیری از محتوای تکراری
-- اتصال خودکار `wp-sitemap.xml` به robots.txt
-- **سرعت:** بدون jQuery، بدون فونت خارجی (فونت وزیرمتن همراه قالب است و از سرور خودتان لود می‌شود)، فونت با `preload`، اسکریپت‌ها با `defer`
-- **راست‌به‌چپ کامل** و `lang="fa"` برای درک درست گوگل
-- تصاویر با `loading="lazy"`
-- حذف emoji اضافه و تگ generator وردپرس
-
-### کارهایی که باید خودتان انجام دهید
-1. **نصب Google Search Console** → `https://search.google.com/search-console` → افزودن دامنه → ثبت `sitemap_index.xml` یا `wp-sitemap.xml`
-2. **نصب Google Analytics** یا جایگزین سبک‌تر آن (Plausible / Umami) برای دیدن رفتار کاربران
-3. **ثبت در Google Business Profile** (نقشه گوگل) — برای کسب‌وکار خدمات فنی مهم‌ترین کار سئوی محلی است و رایگان
-4. **نوشتن متن واقعی:** توضیح هر خدمت با جزئیات و کلمات کلیدی همان صنعت («تابلو برق فشار ضعیف»، «برنامه‌نویسی PLC»). قالب فقط ظرف است؛ رتبه از محتوا می‌آید
-5. **حجم تصاویر:** هر تصویری که آپلود می‌کنید زیر ۲۰۰ کیلوبایت و با فرمت WebP باشد
-6. **افزونه سئو اختیاری:** اگر تحلیل کلمات کلیدی و ریدایرکت راحت‌تر می‌خواهید، Yoast یا Rank Math را نصب کنید. قالب با آن‌ها تعارضی ندارد؛ فقط تگ‌های تکراری را خودشان مدیریت می‌کنند
-
----
-
-## ۵) ساختار فایل‌های قالب
+## File structure
 
 ```
 wordpress-theme/rayka/
-├── style.css                  شناسنامه قالب + استایل اضطراری
-├── functions.php              راه‌اندازی، بارگذاری assets، ناحیه ابزارک
-├── header.php / footer.php    هدر و فوتر مشترک
-├── front-page.php             صفحه اصلی (هیرو، خدمات، آمار، نمونه‌کار، نظرات)
-├── index.php                  فهرست مقالات
-├── single.php                 نوشته / نمونه‌کار
-├── page.php                   صفحه ثابت
-├── page-contact.php           قالب «صفحه تماس»
-├── archive-portfolio.php      فهرست نمونه‌کارها
-├── search.php                 نتایج جستجو
-├── 404.php                    صفحه پیدا نشد
-├── comments.php               نظرات
+├── style.css                 Theme header + screen-reader utility
+├── functions.php             Setup, asset loading, widget area, fallback menu
+├── header.php / footer.php   Shared header and footer
+├── front-page.php            Homepage: hero, stats, services, about, steps, projects, testimonials, posts
+├── index.php                 Blog listing
+├── single.php                Post / portfolio item
+├── page.php                  Standard page
+├── page-contact.php          "Contact page" template
+├── archive-portfolio.php     Project archive
+├── search.php                Search results
+├── 404.php                   Not found
+├── comments.php              Comment list and form
 ├── inc/
-│   ├── template-tags.php      توابع کمکی، تاریخ شمسی، بریده‌متن
-│   ├── customizer.php         پنل تنظیمات قالب (اطلاعات تماس، متن‌ها، آمار)
-│   ├── seo.php                متا، Open Graph، داده ساخت‌یافته، robots
-│   ├── post-types.php         نوع نوشته «نمونه‌کار» و «نظر مشتری»
-│   └── contact-form.php       پردازش امن فرم تماس با AJAX
+│   ├── template-tags.php     Breadcrumbs, date conversion, contact getters, map sanitiser
+│   ├── customizer.php        Customizer panel, settings and sanitizers
+│   ├── seo.php               Meta, Open Graph, JSON-LD, robots.txt
+│   ├── post-types.php        portfolio + testimonial post types, project_type taxonomy
+│   └── contact-form.php      Validation, rate limiting, AJAX handler
 ├── assets/
-│   ├── styles.css             استایل اصلی (RTL، واکنش‌گرا)
-│   ├── main.js                منوی موبایل، هدر چسبان، رونمایی با اسکرول
-│   ├── contact.js             ارسال فرم تماس
-│   └── fonts/                 فونت وزیرمتن (سه وزن، همراه قالب)
-└── languages/                 محل فایل‌های ترجمه
+│   ├── styles.css            Main stylesheet (RTL, responsive)
+│   ├── editor.css            Block editor styles
+│   ├── main.js               Mobile menu, sticky header, scroll reveal
+│   ├── contact.js            Contact form submission
+│   └── fonts/                Vazirmatn (OFL) — regular, medium, bold
+├── languages/                Translation files (.pot/.po/.mo)
+├── README.txt                WordPress.org-style readme
+└── LICENSE                   GPL-2.0
 ```
 
----
+The repository root also holds the static five-page demo described at the end of this file.
 
-## ۶) نکته‌های فنی
+## Development
 
-- **فرم تماس به ایمیل شما می‌رسد.** آدرس ایمیل گیرنده از «سفارشی‌سازی → اطلاعات تماس → ایمیل» خوانده می‌شود. اگر خالی باشد، به ایمیل مدیر وردپرس می‌رود. برای رسیدن مطمئن ایمیل، افزونه **WP Mail SMTP** را نصب و با SMTP هاست تنظیم کنید (بدون آن، ایمیل‌های وردپرس زیاد به اسپم می‌روند).
-- **تاریخ شمسی داخل قالب محاسبه می‌شود** — به افزونه تاریخ شمسی نیازی نیست.
-- **فونت وزیرمتن همراه قالب است** — به گوگل فونت وابسته نیست (هم سریع‌تر، هم برای کاربران ایرانی پایدارتر).
+```bash
+composer install
 
----
+composer test        # PHPUnit — date conversion and form validation
+composer lint        # PHPCS with WordPress Coding Standards
+composer lint:fix    # auto-fix what can be fixed safely
+```
 
-## ۷) نسخه نمایشی استاتیک
+The unit tests run **without a WordPress install**. The testable logic
+(`rayka_gregorian_to_jalali()`, `rayka_contact_validate()`) is written free of
+WordPress calls, and `tests/bootstrap.php` stubs the few functions those files
+reference. Anything that genuinely needs WordPress or a browser is listed in
+[`docs/TESTING.md`](docs/TESTING.md) as not covered by CI.
 
-فایل‌های `index.html`, `services.html`, `projects.html`, `blog.html`, `contact.html` نسخه‌ای برای دیدن ظاهر طراحی هستند. فرم تماس در این نسخه فقط پیام تأیید نشان می‌دهد و چیزی ارسال نمی‌کند (چون سرور ندارد). برای استفاده واقعی از وردپرس استفاده کنید.
+## Contributing
+
+Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, coding standards and what a good pull request looks like.
+
+Security issues should go through [SECURITY.md](SECURITY.md), not the public issue tracker.
+
+## License
+
+Released under the [GNU General Public License v2.0 or later](LICENSE).
+
+The bundled Vazirmatn font is licensed under the SIL Open Font License 1.1; see `wordpress-theme/rayka/assets/fonts/OFL.txt`. The font stays under the OFL on its own terms.
+
+## Static demo
+
+`index.html`, `services.html`, `projects.html`, `blog.html` and `contact.html` at the repository root are a static version of the same design, for previewing the layout without a WordPress install. The contact form there shows a local confirmation only — it has no server to post to. Use the theme for a real site.

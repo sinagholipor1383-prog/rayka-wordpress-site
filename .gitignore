@@ -1,16 +1,47 @@
-# سیستم
+# --- OS and editors -------------------------------------------------------
 .DS_Store
+.DS_Store?
+._*
 Thumbs.db
-*.log
+*.swp
+*~
+.idea/
+.vscode/
+*.sublime-*
 
-# محیط و کلیدها — هرگز کامیت نکنید
+# --- Secrets and local environment ---------------------------------------
 .env
 .env.*
+!.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+auth.json
+wp-config.php
 
-# ابزارها
-node_modules/
-dist/
-build/
+# --- Dependencies ---------------------------------------------------------
+/vendor/
+/node_modules/
+
+# --- Build artefacts ------------------------------------------------------
+/rayka.zip
+/build/
+/dist/
+*.zip
+*.tar.gz
+
+# --- Tooling caches and reports ------------------------------------------
 .cache/
+.phpunit.result.cache
+.phpunit.cache/
+/coverage/
+phpcs.xml
+junit.xml
+*.log
+
+# --- WordPress installs left inside the repository -----------------------
+/wp-admin/
+/wp-includes/
+/wp-content/
+!wordpress-theme/

@@ -1,0 +1,212 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  php-syntax:
+    name: PHP syntax (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+
+      - name: Lint every PHP file
+        run: |
+          set -euo pipefail
+          fail=0
+          while IFS= read -r -d '' file; do
+            if ! php -l "$file" > /dev/null; then
+              echo "::error file=$file::Syntax error"
+              php -l "$file" || true
+              fail=1
+            fi
+          done < <(find wordpress-theme tests -name '*.php' -print0)
+          if [ "$fail" -ne 0 ]; then
+            exit 1
+          fi
+          echo "All PHP files passed syntax check."
+
+  php-standards:
+    name: WordPress coding standards
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+          tools: composer, cs2pr
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Run PHPCS
+        run: ./vendor/bin/phpcs --report=full --report-checkstyle=phpcs.xml
+
+      - name: Annotate the diff
+        if: failure()
+        run: cs2pr phpcs.xml
+
+  unit-tests:
+    name: Unit tests (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Run PHPUnit
+        run: ./vendor/bin/phpunit --testdox
+
+  js-lint:
+    name: JavaScript syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check every script parses
+        run: |
+          set -euo pipefail
+          fail=0
+          while IFS= read -r -d '' file; do
+            if ! node --check "$file"; then
+              echo "::error file=$file::JavaScript syntax error"
+              fail=1
+            fi
+          done < <(find wordpress-theme/rayka/assets -name '*.js' -print0)
+          if [ "$fail" -ne 0 ]; then
+            exit 1
+          fi
+          echo "All JavaScript files parsed."
+
+  theme-checks:
+    name: Theme structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Required files are present
+        run: |
+          set -euo pipefail
+          required=(
+            wordpress-theme/rayka/style.css
+            wordpress-theme/rayka/index.php
+            wordpress-theme/rayka/functions.php
+            wordpress-theme/rayka/README.txt
+            wordpress-theme/rayka/LICENSE
+          )
+          for f in "${required[@]}"; do
+            if [ ! -f "$f" ]; then
+              echo "::error::Missing required theme file: $f"
+              exit 1
+            fi
+          done
+
+      - name: Theme header is valid
+        run: |
+          set -euo pipefail
+          header="$(sed -n '1,60p' wordpress-theme/rayka/style.css)"
+          for key in 'Theme Name' 'Version' 'License' 'Text Domain' 'Requires at least' 'Requires PHP'; do
+            if ! printf '%s' "$header" | grep -q "^${key}:"; then
+              echo "::error::style.css is missing the '${key}' header"
+              exit 1
+            fi
+          done
+          echo "Theme header OK."
+
+      - name: Text domain matches the theme slug
+        run: |
+          set -euo pipefail
+          if ! grep -q '^Text Domain: rayka$' wordpress-theme/rayka/style.css; then
+            echo "::error::Text Domain must be 'rayka'"
+            exit 1
+          fi
+
+      - name: Every PHP file guards against direct access
+        run: |
+          set -euo pipefail
+          fail=0
+          while IFS= read -r -d '' file; do
+            case "$file" in
+              *style.css) continue ;;
+            esac
+            if ! grep -q "defined( 'ABSPATH' )" "$file"; then
+              echo "::error file=$file::Missing ABSPATH guard"
+              fail=1
+            fi
+          done < <(find wordpress-theme/rayka/inc -name '*.php' -print0)
+          if [ "$fail" -ne 0 ]; then
+            exit 1
+          fi
+          echo "All include files are guarded."
+
+      - name: No debug leftovers
+        run: |
+          set -euo pipefail
+          if grep -rn --include='*.php' -E '\b(var_dump|print_r|dd)\s*\(' wordpress-theme/rayka; then
+            echo "::error::Debug statement left in the theme"
+            exit 1
+          fi
+          echo "No debug calls found."
+
+  package:
+    name: Build installable ZIP
+    runs-on: ubuntu-latest
+    needs: [php-syntax, php-standards, unit-tests, theme-checks]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build rayka.zip
+        run: |
+          set -euo pipefail
+          cd wordpress-theme
+          zip -r ../rayka.zip rayka \
+            -x '*/node_modules/*' \
+            -x '*/vendor/*' \
+            -x '*/.git/*' \
+            -x '*/.DS_Store'
+          cd ..
+          unzip -l rayka.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rayka-theme
+          path: rayka.zip
+          if-no-files-found: error
+          retention-days: 30
