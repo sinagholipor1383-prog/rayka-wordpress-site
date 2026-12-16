@@ -1,0 +1,99 @@
+name: Release
+
+# Publishing a release is a deliberate act: push a tag, get a release.
+#
+#   git tag v1.0.0
+#   git push origin v1.0.0
+#
+# The workflow re-runs the full check suite first, so a tag that would ship
+# broken code fails here instead of on someone's site. It then builds the
+# installable theme ZIP and attaches it to the release.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to release, e.g. v1.0.0'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    name: Verify before release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+          tools: composer
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Coding standards
+        run: ./vendor/bin/phpcs --report=summary
+
+      - name: Unit tests
+        run: ./vendor/bin/phpunit --testdox
+
+      - name: Version in style.css matches the tag
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME:-${{ github.event.inputs.tag }}}"
+          tag="${tag#v}"
+          header_version="$(grep -m1 '^Version:' wordpress-theme/rayka/style.css | sed 's/^Version:[[:space:]]*//' | tr -d '\r')"
+          constant_version="$(grep -m1 "define( 'RAYKA_VERSION'" wordpress-theme/rayka/functions.php | sed "s/.*'\([0-9.]*\)'.*/\1/")"
+          stable_tag="$(grep -m1 '^Stable tag:' wordpress-theme/rayka/README.txt | sed 's/^Stable tag:[[:space:]]*//' | tr -d '\r')"
+
+          echo "tag=$tag style.css=$header_version RAYKA_VERSION=$constant_version Stable tag=$stable_tag"
+
+          if [ "$tag" != "$header_version" ] || [ "$tag" != "$constant_version" ] || [ "$tag" != "$stable_tag" ]; then
+            echo "::error::Version mismatch. Bump style.css, functions.php and README.txt together before tagging."
+            exit 1
+          fi
+
+  release:
+    name: Build ZIP and publish release
+    runs-on: ubuntu-latest
+    needs: [verify]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build rayka.zip
+        run: |
+          set -euo pipefail
+          chmod +x scripts/build-zip.sh
+          ./scripts/build-zip.sh
+
+      - name: Pick the release body
+        id: body
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME:-${{ github.event.inputs.tag }}}"
+          notes="docs/RELEASE-NOTES-${tag}.md"
+          if [ -f "$notes" ]; then
+            echo "path=$notes" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          body_path: ${{ steps.body.outputs.path }}
+          draft: true
+          prerelease: false
+          files: rayka.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
