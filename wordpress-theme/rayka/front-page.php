@@ -7,23 +7,23 @@
 
 get_header();
 
-$hero_eyebrow = get_theme_mod( 'rayka_hero_eyebrow', __( 'بیش از ۱۵ سال تجربه در صنعت', 'rayka' ) );
-$hero_title   = get_theme_mod( 'rayka_hero_title', __( 'برق صنعتی بدون توقف، از طراحی تا راه‌اندازی', 'rayka' ) );
-$hero_text    = get_theme_mod( 'rayka_hero_text', __( 'تابلو برق، اتوماسیون و راه‌اندازی خطوط تولید را با تیم مهندسی خودمان طراحی، اجرا و پشتیبانی می‌کنیم؛ با مستندات کامل و ضمانت خدمات.', 'rayka' ) );
+$rayka_hero_eyebrow = get_theme_mod( 'rayka_hero_eyebrow', __( 'بیش از ۱۵ سال تجربه در صنعت', 'rayka' ) );
+$rayka_hero_title   = get_theme_mod( 'rayka_hero_title', __( 'برق صنعتی بدون توقف، از طراحی تا راه‌اندازی', 'rayka' ) );
+$rayka_hero_text    = get_theme_mod( 'rayka_hero_text', __( 'تابلو برق، اتوماسیون و راه‌اندازی خطوط تولید را با تیم مهندسی خودمان طراحی، اجرا و پشتیبانی می‌کنیم؛ با مستندات کامل و ضمانت خدمات.', 'rayka' ) );
 ?>
 
 <!-- هیرو -->
 <section class="hero">
 	<div class="container hero-inner">
 		<div class="hero-copy">
-			<?php if ( $hero_eyebrow ) : ?>
-				<p class="eyebrow"><?php echo esc_html( $hero_eyebrow ); ?></p>
+			<?php if ( $rayka_hero_eyebrow ) : ?>
+				<p class="eyebrow"><?php echo esc_html( $rayka_hero_eyebrow ); ?></p>
 			<?php endif; ?>
 
-			<h1><?php echo esc_html( $hero_title ); ?></h1>
+			<h1><?php echo esc_html( $rayka_hero_title ); ?></h1>
 
-			<?php if ( $hero_text ) : ?>
-				<p class="lead"><?php echo esc_html( $hero_text ); ?></p>
+			<?php if ( $rayka_hero_text ) : ?>
+				<p class="lead"><?php echo esc_html( $rayka_hero_text ); ?></p>
 			<?php endif; ?>
 
 			<div class="hero-cta">
@@ -39,9 +39,9 @@ $hero_text    = get_theme_mod( 'rayka_hero_text', __( 'تابلو برق، ات�
 		</div>
 
 		<?php
-		$card_satisfied = rayka_sanitize_percent( get_theme_mod( 'rayka_card_satisfied', 96 ) );
-		$card_sat_label = get_theme_mod( 'rayka_card_sat_label', __( 'رضایت کارفرما', 'rayka' ) );
-		$card_response  = get_theme_mod( 'rayka_card_response', __( 'کمتر از ۲۴ ساعت', 'rayka' ) );
+		$rayka_card_satisfied = rayka_sanitize_percent( get_theme_mod( 'rayka_card_satisfied', 96 ) );
+		$rayka_card_sat_label = get_theme_mod( 'rayka_card_sat_label', __( 'رضایت کارفرما', 'rayka' ) );
+		$rayka_card_response  = get_theme_mod( 'rayka_card_response', __( 'کمتر از ۲۴ ساعت', 'rayka' ) );
 
 		/*
 		 * آمار کارت باید قابل ویرایش باشد، ولی اعداد ثابت در HTML نباشند؛
@@ -49,12 +49,12 @@ $hero_text    = get_theme_mod( 'rayka_hero_text', __( 'تابلو برق، ات�
 		 */
 		?>
 		<div class="hero-card">
-			<div class="hero-card-row"><span><?php esc_html_e( 'زمان پاسخ‌گویی', 'rayka' ); ?></span><strong><?php echo esc_html( $card_response ); ?></strong></div>
+			<div class="hero-card-row"><span><?php esc_html_e( 'زمان پاسخ‌گویی', 'rayka' ); ?></span><strong><?php echo esc_html( $rayka_card_response ); ?></strong></div>
 			<div class="hero-card-row"><span><?php esc_html_e( 'پروژه‌های تحویل‌شده', 'rayka' ); ?></span><strong><?php echo esc_html( get_theme_mod( 'rayka_stat2_number', '۱۸۰+' ) ); ?></strong></div>
-			<?php if ( $card_sat_label ) : ?>
-				<div class="hero-card-row"><span><?php echo esc_html( $card_sat_label ); ?></span><strong><?php echo esc_html( rayka_fa_num( $card_satisfied ) . '٪' ); ?></strong></div>
-				<div class="hero-card-bar" role="img" aria-label="<?php echo esc_attr( sprintf( '%s: %s%%', $card_sat_label, $card_satisfied ) ); ?>">
-					<i style="width:<?php echo esc_attr( $card_satisfied ); ?>%"></i>
+			<?php if ( $rayka_card_sat_label ) : ?>
+				<div class="hero-card-row"><span><?php echo esc_html( $rayka_card_sat_label ); ?></span><strong><?php echo esc_html( rayka_fa_num( $rayka_card_satisfied ) . '٪' ); ?></strong></div>
+				<div class="hero-card-bar" role="img" aria-label="<?php echo esc_attr( sprintf( '%s: %s%%', $rayka_card_sat_label, $rayka_card_satisfied ) ); ?>">
+					<i style="width:<?php echo esc_attr( $rayka_card_satisfied ); ?>%"></i>
 				</div>
 				<p class="hero-card-note"><?php esc_html_e( 'نتیجه نظرسنجی سالانه از کارفرمایان پروژه‌ها', 'rayka' ); ?></p>
 			<?php endif; ?>
@@ -62,14 +62,14 @@ $hero_text    = get_theme_mod( 'rayka_hero_text', __( 'تابلو برق، ات�
 	</div>
 </section>
 
-<?php $stats = rayka_stats(); ?>
-<?php if ( $stats ) : ?>
+<?php $rayka_stats = rayka_stats(); ?>
+<?php if ( $rayka_stats ) : ?>
 	<section class="stats">
 		<div class="container stats-grid">
-			<?php foreach ( $stats as $stat ) : ?>
+			<?php foreach ( $rayka_stats as $rayka_stat ) : ?>
 				<div class="stat">
-					<strong><?php echo esc_html( $stat['number'] ); ?></strong>
-					<span><?php echo esc_html( $stat['label'] ); ?></span>
+					<strong><?php echo esc_html( $rayka_stat['number'] ); ?></strong>
+					<span><?php echo esc_html( $rayka_stat['label'] ); ?></span>
 				</div>
 			<?php endforeach; ?>
 		</div>
@@ -77,8 +77,8 @@ $hero_text    = get_theme_mod( 'rayka_hero_text', __( 'تابلو برق، ات�
 <?php endif; ?>
 
 <!-- خدمات -->
-<?php $services = rayka_services_list(); ?>
-<?php if ( $services ) : ?>
+<?php $rayka_services = rayka_services_list(); ?>
+<?php if ( $rayka_services ) : ?>
 	<section class="section" id="services">
 		<div class="container">
 			<header class="section-head">
@@ -88,11 +88,11 @@ $hero_text    = get_theme_mod( 'rayka_hero_text', __( 'تابلو برق، ات�
 			</header>
 
 			<div class="grid-3">
-				<?php foreach ( $services as $service ) : ?>
+				<?php foreach ( $rayka_services as $rayka_service ) : ?>
 					<article class="card">
-						<div class="card-icon" aria-hidden="true"><?php echo esc_html( $service['icon'] ); ?></div>
-						<h3><?php echo esc_html( $service['title'] ); ?></h3>
-						<p><?php echo esc_html( $service['text'] ); ?></p>
+						<div class="card-icon" aria-hidden="true"><?php echo esc_html( $rayka_service['icon'] ); ?></div>
+						<h3><?php echo esc_html( $rayka_service['title'] ); ?></h3>
+						<p><?php echo esc_html( $rayka_service['text'] ); ?></p>
 						<a class="card-link" href="<?php echo esc_url( rayka_page_url( 'services' ) ); ?>"><?php esc_html_e( 'جزئیات خدمات', 'rayka' ); ?></a>
 					</article>
 				<?php endforeach; ?>
@@ -129,8 +129,8 @@ $hero_text    = get_theme_mod( 'rayka_hero_text', __( 'تابلو برق، ات�
 </section>
 
 <!-- فرایند -->
-<?php $steps = rayka_steps(); ?>
-<?php if ( $steps ) : ?>
+<?php $rayka_steps = rayka_steps(); ?>
+<?php if ( $rayka_steps ) : ?>
 	<section class="section">
 		<div class="container">
 			<header class="section-head">
@@ -139,11 +139,11 @@ $hero_text    = get_theme_mod( 'rayka_hero_text', __( 'تابلو برق، ات�
 			</header>
 
 			<ol class="steps">
-				<?php foreach ( $steps as $index => $step ) : ?>
+				<?php foreach ( $rayka_steps as $rayka_index => $rayka_step ) : ?>
 					<li>
-						<span class="step-num"><?php echo esc_html( rayka_fa_num( $index + 1 ) ); ?></span>
-						<h3><?php echo esc_html( $step['title'] ); ?></h3>
-						<p><?php echo esc_html( $step['text'] ); ?></p>
+						<span class="step-num"><?php echo esc_html( rayka_fa_num( $rayka_index + 1 ) ); ?></span>
+						<h3><?php echo esc_html( $rayka_step['title'] ); ?></h3>
+						<p><?php echo esc_html( $rayka_step['text'] ); ?></p>
 					</li>
 				<?php endforeach; ?>
 			</ol>
@@ -153,13 +153,15 @@ $hero_text    = get_theme_mod( 'rayka_hero_text', __( 'تابلو برق، ات�
 
 <!-- نمونه‌کارها -->
 <?php
-$portfolio_query = new WP_Query( array(
-	'post_type'      => 'portfolio',
-	'posts_per_page' => 3,
-	'no_found_rows'  => true,
-) );
+$rayka_portfolio_query = new WP_Query(
+	array(
+		'post_type'      => 'portfolio',
+		'posts_per_page' => 3,
+		'no_found_rows'  => true,
+	)
+);
 ?>
-<?php if ( $portfolio_query->have_posts() ) : ?>
+<?php if ( $rayka_portfolio_query->have_posts() ) : ?>
 	<section class="section section-alt">
 		<div class="container">
 			<header class="section-head">
@@ -168,7 +170,7 @@ $portfolio_query = new WP_Query( array(
 			</header>
 
 			<div class="grid-3">
-				<?php while ( $portfolio_query->have_posts() ) : $portfolio_query->the_post(); ?>
+				<?php while ( $rayka_portfolio_query->have_posts() ) : $rayka_portfolio_query->the_post(); ?>
 					<article class="project-card">
 						<a class="project-thumb" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
 							<?php
@@ -183,9 +185,9 @@ $portfolio_query = new WP_Query( array(
 							} else {
 								echo '⚡';
 							}
-							$terms = get_the_terms( get_the_ID(), 'project_type' );
-							if ( $terms && ! is_wp_error( $terms ) ) {
-								printf( '<span class="project-tag">%s</span>', esc_html( $terms[0]->name ) );
+							$rayka_terms = get_the_terms( get_the_ID(), 'project_type' );
+							if ( $rayka_terms && ! is_wp_error( $rayka_terms ) ) {
+								printf( '<span class="project-tag">%s</span>', esc_html( $rayka_terms[0]->name ) );
 							}
 							?>
 						</a>
@@ -203,13 +205,15 @@ $portfolio_query = new WP_Query( array(
 
 <!-- نظرات مشتریان -->
 <?php
-$testimonials = new WP_Query( array(
-	'post_type'      => 'testimonial',
-	'posts_per_page' => 3,
-	'no_found_rows'  => true,
-) );
+$rayka_testimonials = new WP_Query(
+	array(
+		'post_type'      => 'testimonial',
+		'posts_per_page' => 3,
+		'no_found_rows'  => true,
+	)
+);
 ?>
-<?php if ( $testimonials->have_posts() ) : ?>
+<?php if ( $rayka_testimonials->have_posts() ) : ?>
 	<section class="section">
 		<div class="container">
 			<header class="section-head">
@@ -218,7 +222,7 @@ $testimonials = new WP_Query( array(
 			</header>
 
 			<div class="grid-3">
-				<?php while ( $testimonials->have_posts() ) : $testimonials->the_post(); ?>
+				<?php while ( $rayka_testimonials->have_posts() ) : $rayka_testimonials->the_post(); ?>
 					<blockquote class="quote">
 						<?php echo wp_kses_post( wpautop( get_the_content() ) ); ?>
 						<footer><?php the_title(); ?></footer>
@@ -232,14 +236,16 @@ $testimonials = new WP_Query( array(
 
 <!-- مقالات -->
 <?php
-$posts_query = new WP_Query( array(
-	'post_type'           => 'post',
-	'posts_per_page'      => 3,
-	'ignore_sticky_posts' => true,
-	'no_found_rows'       => true,
-) );
+$rayka_posts_query = new WP_Query(
+	array(
+		'post_type'           => 'post',
+		'posts_per_page'      => 3,
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true,
+	)
+);
 ?>
-<?php if ( $posts_query->have_posts() ) : ?>
+<?php if ( $rayka_posts_query->have_posts() ) : ?>
 	<section class="section section-alt">
 		<div class="container">
 			<header class="section-head">
@@ -248,7 +254,7 @@ $posts_query = new WP_Query( array(
 			</header>
 
 			<div class="grid-3">
-				<?php while ( $posts_query->have_posts() ) : $posts_query->the_post(); ?>
+				<?php while ( $rayka_posts_query->have_posts() ) : $rayka_posts_query->the_post(); ?>
 					<article class="card">
 						<div class="post-meta">
 							<span><?php echo esc_html( rayka_jalali_date( get_post_timestamp() ) ); ?></span>
@@ -282,8 +288,8 @@ $posts_query = new WP_Query( array(
 
 <!-- اگر صفحه اصلی در وردپرس محتوا داشته باشد -->
 <?php
-$front_id = get_option( 'page_on_front' );
-if ( $front_id && get_post_field( 'post_content', $front_id ) ) :
+$rayka_front_id = get_option( 'page_on_front' );
+if ( $rayka_front_id && get_post_field( 'post_content', $rayka_front_id ) ) :
 	while ( have_posts() ) :
 		the_post();
 		?>

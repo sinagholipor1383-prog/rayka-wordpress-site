@@ -4,6 +4,7 @@
  *
  * @package Rayka
  */
+
 ?>
 </main>
 
@@ -19,10 +20,10 @@
 				</span>
 			</a>
 			<?php
-			$footer_about = get_theme_mod( 'rayka_footer_about', get_bloginfo( 'description' ) );
-			if ( $footer_about ) :
+			$rayka_footer_about = get_theme_mod( 'rayka_footer_about', get_bloginfo( 'description' ) );
+			if ( $rayka_footer_about ) :
 				?>
-				<p class="footer-about"><?php echo esc_html( $footer_about ); ?></p>
+				<p class="footer-about"><?php echo esc_html( $rayka_footer_about ); ?></p>
 				<?php
 			endif;
 			?>
@@ -31,13 +32,15 @@
 		<div>
 			<h4><?php esc_html_e( 'صفحه‌ها', 'rayka' ); ?></h4>
 			<?php
-			wp_nav_menu( array(
-				'theme_location' => 'footer',
-				'container'      => false,
-				'menu_class'     => 'footer-links',
-				'depth'          => 1,
-				'fallback_cb'    => 'rayka_fallback_footer_links',
-			) );
+			wp_nav_menu(
+				array(
+					'theme_location' => 'footer',
+					'container'      => false,
+					'menu_class'     => 'footer-links',
+					'depth'          => 1,
+					'fallback_cb'    => 'rayka_fallback_footer_links',
+				)
+			);
 			?>
 		</div>
 
@@ -45,22 +48,22 @@
 			<h4><?php esc_html_e( 'ارتباط', 'rayka' ); ?></h4>
 			<ul class="footer-links">
 				<?php
-				$phone   = get_theme_mod( 'rayka_phone', '' );
-				$email   = get_theme_mod( 'rayka_email', '' );
-				$address = get_theme_mod( 'rayka_address', '' );
-				$hours   = get_theme_mod( 'rayka_hours', '' );
+				$rayka_phone   = get_theme_mod( 'rayka_phone', '' );
+				$rayka_email   = get_theme_mod( 'rayka_email', '' );
+				$rayka_address = get_theme_mod( 'rayka_address', '' );
+				$rayka_hours   = get_theme_mod( 'rayka_hours', '' );
 				?>
-				<?php if ( $phone ) : ?>
-					<li><a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>" dir="ltr"><?php echo esc_html( $phone ); ?></a></li>
+				<?php if ( $rayka_phone ) : ?>
+					<li><a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $rayka_phone ) ); ?>" dir="ltr"><?php echo esc_html( $rayka_phone ); ?></a></li>
 				<?php endif; ?>
-				<?php if ( $email ) : ?>
-					<li><a href="mailto:<?php echo esc_attr( antispambot( $email ) ); ?>" dir="ltr"><?php echo esc_html( antispambot( $email ) ); ?></a></li>
+				<?php if ( $rayka_email ) : ?>
+					<li><a href="mailto:<?php echo esc_attr( antispambot( $rayka_email ) ); ?>" dir="ltr"><?php echo esc_html( antispambot( $rayka_email ) ); ?></a></li>
 				<?php endif; ?>
-				<?php if ( $address ) : ?>
-					<li><?php echo esc_html( $address ); ?></li>
+				<?php if ( $rayka_address ) : ?>
+					<li><?php echo esc_html( $rayka_address ); ?></li>
 				<?php endif; ?>
-				<?php if ( $hours ) : ?>
-					<li><?php echo esc_html( $hours ); ?></li>
+				<?php if ( $rayka_hours ) : ?>
+					<li><?php echo esc_html( $rayka_hours ); ?></li>
 				<?php endif; ?>
 			</ul>
 		</div>
@@ -80,9 +83,9 @@
 		</p>
 		<p>
 			<?php
-			$privacy = get_privacy_policy_url();
-			if ( $privacy ) {
-				printf( '<a href="%s">%s</a>', esc_url( $privacy ), esc_html__( 'حریم خصوصی', 'rayka' ) );
+			$rayka_privacy_url = get_privacy_policy_url();
+			if ( $rayka_privacy_url ) {
+				printf( '<a href="%s">%s</a>', esc_url( $rayka_privacy_url ), esc_html__( 'حریم خصوصی', 'rayka' ) );
 			}
 			?>
 		</p>

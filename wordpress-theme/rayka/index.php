@@ -7,10 +7,10 @@
 
 get_header();
 
-$is_home = is_home();
+$rayka_is_home = is_home();
 
 rayka_page_hero(
-	$is_home ? __( 'مقالات فنی', 'rayka' ) : wp_strip_all_tags( get_the_archive_title() ),
+	$rayka_is_home ? __( 'مقالات فنی', 'rayka' ) : wp_strip_all_tags( get_the_archive_title() ),
 	__( 'نکته‌هایی که در پروژه‌های واقعی یاد گرفته‌ایم، به زبان ساده.', 'rayka' )
 );
 ?>

@@ -8,7 +8,10 @@
 get_header();
 ?>
 
-<?php while ( have_posts() ) : the_post(); ?>
+<?php
+while ( have_posts() ) :
+	the_post();
+	?>
 
 	<section class="page-hero">
 		<div class="container">
@@ -37,10 +40,12 @@ get_header();
 					<div class="entry-content">
 						<?php the_content(); ?>
 						<?php
-						wp_link_pages( array(
-							'before' => '<div class="page-links">',
-							'after'  => '</div>',
-						) );
+						wp_link_pages(
+							array(
+								'before' => '<div class="page-links">',
+								'after'  => '</div>',
+							)
+						);
 						?>
 					</div>
 
@@ -55,10 +60,12 @@ get_header();
 					<?php endif; ?>
 
 					<?php
-					the_post_navigation( array(
-						'prev_text' => '<span style="font-size:.8rem;color:#5b6b7d">قبلی</span><br>%title',
-						'next_text' => '<span style="font-size:.8rem;color:#5b6b7d">بعدی</span><br>%title',
-					) );
+					the_post_navigation(
+						array(
+							'prev_text' => '<span style="font-size:.8rem;color:#5b6b7d">قبلی</span><br>%title',
+							'next_text' => '<span style="font-size:.8rem;color:#5b6b7d">بعدی</span><br>%title',
+						)
+					);
 					?>
 
 					<?php if ( comments_open() || get_comments_number() ) : ?>

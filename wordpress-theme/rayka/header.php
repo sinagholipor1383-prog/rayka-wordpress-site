@@ -34,36 +34,38 @@
 
 		<nav class="nav" id="primaryNav" aria-label="<?php esc_attr_e( 'ناوبری اصلی', 'rayka' ); ?>">
 			<?php
-			wp_nav_menu( array(
-				'theme_location' => 'primary',
-				'container'      => false,
-				'menu_id'        => 'primary-menu',
-				'menu_class'     => 'menu',
-				'depth'          => 2,
-				'fallback_cb'    => 'rayka_fallback_menu',
-			) );
+			wp_nav_menu(
+				array(
+					'theme_location' => 'primary',
+					'container'      => false,
+					'menu_id'        => 'primary-menu',
+					'menu_class'     => 'menu',
+					'depth'          => 2,
+					'fallback_cb'    => 'rayka_fallback_menu',
+				)
+			);
 			?>
 		</nav>
 
 		<div class="header-actions">
 			<?php
-			$phone       = get_theme_mod( 'rayka_phone', '' );
-			$phone_raw   = preg_replace( '/[^0-9+]/', '', $phone );
-			$cta_label   = get_theme_mod( 'rayka_cta_label', __( 'درخواست مشاوره', 'rayka' ) );
-			$contact_url = get_theme_mod( 'rayka_contact_url', '' );
+			$rayka_phone       = get_theme_mod( 'rayka_phone', '' );
+			$rayka_phone_raw   = preg_replace( '/[^0-9+]/', '', $rayka_phone );
+			$rayka_cta_label   = get_theme_mod( 'rayka_cta_label', __( 'درخواست مشاوره', 'rayka' ) );
+			$rayka_contact_url = get_theme_mod( 'rayka_contact_url', '' );
 
-			if ( $contact_url ) :
+			if ( $rayka_contact_url ) :
 				?>
-				<a class="btn btn-primary btn-sm" href="<?php echo esc_url( $contact_url ); ?>"><?php echo esc_html( $cta_label ); ?></a>
+				<a class="btn btn-primary btn-sm" href="<?php echo esc_url( $rayka_contact_url ); ?>"><?php echo esc_html( $rayka_cta_label ); ?></a>
 				<?php
-			elseif ( $phone_raw ) :
+			elseif ( $rayka_phone_raw ) :
 				?>
-				<a class="btn btn-primary btn-sm" href="tel:<?php echo esc_attr( $phone_raw ); ?>" dir="ltr"><?php echo esc_html( $phone ); ?></a>
+				<a class="btn btn-primary btn-sm" href="tel:<?php echo esc_attr( $rayka_phone_raw ); ?>" dir="ltr"><?php echo esc_html( $rayka_phone ); ?></a>
 				<?php
 			else :
 				// نه شماره‌ای تنظیم شده، نه لینکی: به صفحه تماس برو تا دکمه هرگز بی‌مقصد نباشد.
 				?>
-				<a class="btn btn-primary btn-sm" href="<?php echo esc_url( rayka_page_url( 'contact' ) ); ?>"><?php echo esc_html( $cta_label ); ?></a>
+				<a class="btn btn-primary btn-sm" href="<?php echo esc_url( rayka_page_url( 'contact' ) ); ?>"><?php echo esc_html( $rayka_cta_label ); ?></a>
 				<?php
 			endif;
 			?>

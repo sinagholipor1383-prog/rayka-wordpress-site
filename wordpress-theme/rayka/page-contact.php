@@ -8,17 +8,17 @@
 
 get_header();
 
-$phone      = get_theme_mod( 'rayka_phone', '' );
-$email      = get_theme_mod( 'rayka_email', '' );
-$address    = get_theme_mod( 'rayka_address', '' );
-$hours      = get_theme_mod( 'rayka_hours', '' );
-$map        = get_theme_mod( 'rayka_map_embed', '' );
-$page_title = get_the_title();
-$subtitle   = get_the_excerpt() ? wp_strip_all_tags( get_the_excerpt() ) : __( 'شرح کوتاهی از پروژه یا مشکل فنی‌تان بنویسید؛ در کمتر از ۲۴ ساعت کاری با شما تماس می‌گیریم.', 'rayka' );
+$rayka_phone      = get_theme_mod( 'rayka_phone', '' );
+$rayka_email      = get_theme_mod( 'rayka_email', '' );
+$rayka_address    = get_theme_mod( 'rayka_address', '' );
+$rayka_hours      = get_theme_mod( 'rayka_hours', '' );
+$rayka_map        = get_theme_mod( 'rayka_map_embed', '' );
+$rayka_page_title = get_the_title();
+$rayka_subtitle   = get_the_excerpt() ? wp_strip_all_tags( get_the_excerpt() ) : __( 'شرح کوتاهی از پروژه یا مشکل فنی‌تان بنویسید؛ در کمتر از ۲۴ ساعت کاری با شما تماس می‌گیریم.', 'rayka' );
 
 rayka_page_hero(
-	$page_title ? $page_title : __( 'تماس با ما', 'rayka' ),
-	$subtitle
+	$rayka_page_title ? $rayka_page_title : __( 'تماس با ما', 'rayka' ),
+	$rayka_subtitle
 );
 ?>
 
@@ -63,8 +63,8 @@ rayka_page_hero(
 						<div class="field">
 							<label for="subject"><?php esc_html_e( 'موضوع', 'rayka' ); ?></label>
 							<select id="subject" name="subject">
-								<?php foreach ( rayka_contact_subjects() as $value => $label ) : ?>
-									<option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $label ); ?></option>
+								<?php foreach ( rayka_contact_subjects() as $rayka_value => $rayka_label ) : ?>
+									<option value="<?php echo esc_attr( $rayka_value ); ?>"><?php echo esc_html( $rayka_label ); ?></option>
 								<?php endforeach; ?>
 							</select>
 						</div>
@@ -94,53 +94,53 @@ rayka_page_hero(
 				<div class="info-card">
 					<h3><?php esc_html_e( 'راه‌های ارتباطی', 'rayka' ); ?></h3>
 					<ul class="info-list">
-						<?php if ( $phone ) : ?>
+						<?php if ( $rayka_phone ) : ?>
 							<li>
 								<span class="info-icon" aria-hidden="true">📞</span>
 								<span>
 									<strong><?php esc_html_e( 'تلفن', 'rayka' ); ?></strong>
-									<a href="<?php echo esc_url( rayka_phone_href() ); ?>" dir="ltr"><?php echo esc_html( $phone ); ?></a>
+									<a href="<?php echo esc_url( rayka_phone_href() ); ?>" dir="ltr"><?php echo esc_html( $rayka_phone ); ?></a>
 								</span>
 							</li>
 						<?php endif; ?>
 
-						<?php if ( $email ) : ?>
+						<?php if ( $rayka_email ) : ?>
 							<li>
 								<span class="info-icon" aria-hidden="true">✉️</span>
 								<span>
 									<strong><?php esc_html_e( 'ایمیل', 'rayka' ); ?></strong>
-									<a href="mailto:<?php echo esc_attr( antispambot( $email ) ); ?>" dir="ltr"><?php echo esc_html( antispambot( $email ) ); ?></a>
+									<a href="mailto:<?php echo esc_attr( antispambot( $rayka_email ) ); ?>" dir="ltr"><?php echo esc_html( antispambot( $rayka_email ) ); ?></a>
 								</span>
 							</li>
 						<?php endif; ?>
 
-						<?php if ( $address ) : ?>
+						<?php if ( $rayka_address ) : ?>
 							<li>
 								<span class="info-icon" aria-hidden="true">📍</span>
 								<span>
 									<strong><?php esc_html_e( 'نشانی', 'rayka' ); ?></strong>
-									<span><?php echo esc_html( $address ); ?></span>
+									<span><?php echo esc_html( $rayka_address ); ?></span>
 								</span>
 							</li>
 						<?php endif; ?>
 					</ul>
 				</div>
 
-				<?php if ( $hours ) : ?>
+				<?php if ( $rayka_hours ) : ?>
 					<div class="info-card">
 						<h3><?php esc_html_e( 'ساعات کاری', 'rayka' ); ?></h3>
 						<ul class="info-list">
 							<li>
 								<span class="info-icon" aria-hidden="true">🕘</span>
-								<span><?php echo esc_html( $hours ); ?></span>
+								<span><?php echo esc_html( $rayka_hours ); ?></span>
 							</li>
 						</ul>
 					</div>
 				<?php endif; ?>
 
 				<div class="map-embed">
-					<?php if ( '' !== trim( (string) $map ) ) : ?>
-						<?php echo wp_kses( $map, rayka_allowed_map_html() ); ?>
+					<?php if ( '' !== trim( (string) $rayka_map ) ) : ?>
+						<?php echo wp_kses( $rayka_map, rayka_allowed_map_html() ); ?>
 					<?php else : ?>
 						<span><?php esc_html_e( 'نقشه موقعیت در تنظیمات قالب (سفارشی‌سازی → اطلاعات تماس) اضافه می‌شود.', 'rayka' ); ?></span>
 					<?php endif; ?>
