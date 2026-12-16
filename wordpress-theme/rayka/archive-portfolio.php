@@ -28,14 +28,21 @@ rayka_page_hero(
 						<a class="project-thumb" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
 							<?php
 							if ( has_post_thumbnail() ) {
-								the_post_thumbnail( 'rayka-card', array( 'loading' => 'lazy', 'style' => 'width:100%;height:100%;object-fit:cover;' ) );
+								the_post_thumbnail(
+									'rayka-card',
+									array(
+										'loading' => 'lazy',
+										'style'   => 'width:100%;height:100%;object-fit:cover;',
+									)
+								);
 							} else {
 								echo '⚡';
 							}
 
-							$terms = get_the_terms( get_the_ID(), 'project_type' );
-							if ( $terms && ! is_wp_error( $terms ) ) {
-								printf( '<span class="project-tag">%s</span>', esc_html( $terms[0]->name ) );
+							$rayka_terms = get_the_terms( get_the_ID(), 'project_type' );
+
+							if ( $rayka_terms && ! is_wp_error( $rayka_terms ) ) {
+								printf( '<span class="project-tag">%s</span>', esc_html( $rayka_terms[0]->name ) );
 							}
 							?>
 						</a>

@@ -28,7 +28,13 @@ rayka_page_hero(
 						<a class="post-thumb" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
 							<?php
 							if ( has_post_thumbnail() ) {
-								the_post_thumbnail( 'rayka-card', array( 'loading' => 'lazy', 'style' => 'width:100%;height:100%;object-fit:cover;' ) );
+								the_post_thumbnail(
+									'rayka-card',
+									array(
+										'loading' => 'lazy',
+										'style'   => 'width:100%;height:100%;object-fit:cover;',
+									)
+								);
 							} else {
 								echo '✎';
 							}

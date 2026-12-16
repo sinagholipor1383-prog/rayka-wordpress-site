@@ -8,11 +8,11 @@
 
 get_header();
 
-$phone    = get_theme_mod( 'rayka_phone', '' );
-$email    = get_theme_mod( 'rayka_email', '' );
-$address  = get_theme_mod( 'rayka_address', '' );
-$hours    = get_theme_mod( 'rayka_hours', '' );
-$map      = get_theme_mod( 'rayka_map_embed', '' );
+$phone      = get_theme_mod( 'rayka_phone', '' );
+$email      = get_theme_mod( 'rayka_email', '' );
+$address    = get_theme_mod( 'rayka_address', '' );
+$hours      = get_theme_mod( 'rayka_hours', '' );
+$map        = get_theme_mod( 'rayka_map_embed', '' );
 $page_title = get_the_title();
 $subtitle   = get_the_excerpt() ? wp_strip_all_tags( get_the_excerpt() ) : __( 'شرح کوتاهی از پروژه یا مشکل فنی‌تان بنویسید؛ در کمتر از ۲۴ ساعت کاری با شما تماس می‌گیریم.', 'rayka' );
 

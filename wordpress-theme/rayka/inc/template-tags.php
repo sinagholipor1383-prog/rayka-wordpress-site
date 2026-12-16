@@ -16,7 +16,12 @@ function rayka_fallback_footer_links() {
 	echo '<ul class="footer-links">';
 	echo '<li><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'خانه', 'rayka' ) . '</a></li>';
 
-	$pages = get_pages( array( 'sort_column' => 'menu_order', 'number' => 5 ) );
+	$pages = get_pages(
+		array(
+			'sort_column' => 'menu_order',
+			'number'      => 5,
+		)
+	);
 	foreach ( $pages as $page ) {
 		printf( '<li><a href="%s">%s</a></li>', esc_url( get_permalink( $page->ID ) ), esc_html( $page->post_title ) );
 	}
@@ -71,7 +76,10 @@ function rayka_breadcrumb_items() {
 
 			if ( $archive ) {
 				$obj     = get_post_type_object( $post->post_type );
-				$items[] = array( 'url' => $archive, 'name' => $obj->labels->name );
+				$items[] = array(
+					'url'  => $archive,
+					'name' => $obj->labels->name,
+				);
 			}
 
 			if ( 'post' === $post->post_type ) {
@@ -95,18 +103,36 @@ function rayka_breadcrumb_items() {
 			}
 		}
 
-		$items[] = array( 'url' => '', 'name' => get_the_title( $post->ID ) );
+		$items[] = array(
+			'url'  => '',
+			'name' => get_the_title( $post->ID ),
+		);
 
 	} elseif ( is_category() || is_tag() || is_tax() ) {
-		$items[] = array( 'url' => '', 'name' => single_term_title( '', false ) );
+		$items[] = array(
+			'url'  => '',
+			'name' => single_term_title( '', false ),
+		);
 	} elseif ( is_search() ) {
-		$items[] = array( 'url' => '', 'name' => __( 'جستجو', 'rayka' ) );
+		$items[] = array(
+			'url'  => '',
+			'name' => __( 'جستجو', 'rayka' ),
+		);
 	} elseif ( is_home() ) {
-		$items[] = array( 'url' => '', 'name' => __( 'مقالات', 'rayka' ) );
+		$items[] = array(
+			'url'  => '',
+			'name' => __( 'مقالات', 'rayka' ),
+		);
 	} elseif ( is_404() ) {
-		$items[] = array( 'url' => '', 'name' => __( 'صفحه پیدا نشد', 'rayka' ) );
+		$items[] = array(
+			'url'  => '',
+			'name' => __( 'صفحه پیدا نشد', 'rayka' ),
+		);
 	} elseif ( is_archive() ) {
-		$items[] = array( 'url' => '', 'name' => wp_strip_all_tags( get_the_archive_title() ) );
+		$items[] = array(
+			'url'  => '',
+			'name' => wp_strip_all_tags( get_the_archive_title() ),
+		);
 	}
 
 	return $items;
@@ -169,10 +195,22 @@ function rayka_phone_href() {
  */
 function rayka_stats() {
 	$defaults = array(
-		array( 'number' => __( '۱۵+', 'rayka' ), 'label' => __( 'سال تجربه', 'rayka' ) ),
-		array( 'number' => __( '۱۸۰+', 'rayka' ), 'label' => __( 'پروژه اجرا‌شده', 'rayka' ) ),
-		array( 'number' => __( '۴۰+', 'rayka' ), 'label' => __( 'کارفرمای صنعتی', 'rayka' ) ),
-		array( 'number' => __( '۲۴/۷', 'rayka' ), 'label' => __( 'پشتیبانی فنی', 'rayka' ) ),
+		array(
+			'number' => __( '۱۵+', 'rayka' ),
+			'label'  => __( 'سال تجربه', 'rayka' ),
+		),
+		array(
+			'number' => __( '۱۸۰+', 'rayka' ),
+			'label'  => __( 'پروژه اجرا‌شده', 'rayka' ),
+		),
+		array(
+			'number' => __( '۴۰+', 'rayka' ),
+			'label'  => __( 'کارفرمای صنعتی', 'rayka' ),
+		),
+		array(
+			'number' => __( '۲۴/۷', 'rayka' ),
+			'label'  => __( 'پشتیبانی فنی', 'rayka' ),
+		),
 	);
 
 	$stats = array();
@@ -180,7 +218,10 @@ function rayka_stats() {
 		$num   = get_theme_mod( 'rayka_stat' . $i . '_number', $defaults[ $i - 1 ]['number'] );
 		$label = get_theme_mod( 'rayka_stat' . $i . '_label', $defaults[ $i - 1 ]['label'] );
 		if ( $num || $label ) {
-			$stats[] = array( 'number' => $num, 'label' => $label );
+			$stats[] = array(
+				'number' => $num,
+				'label'  => $label,
+			);
 		}
 	}
 	return $stats;
@@ -341,7 +382,11 @@ function rayka_gregorian_to_jalali( $gy, $gm, $gd ) {
 	$gd = (int) $gd;
 
 	if ( $gm < 1 || $gm > 12 ) {
-		return array( 'year' => 0, 'month' => 0, 'day' => 0 );
+		return array(
+			'year'  => 0,
+			'month' => 0,
+			'day'   => 0,
+		);
 	}
 
 	$g_d_m = array( 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334 );
@@ -373,7 +418,11 @@ function rayka_gregorian_to_jalali( $gy, $gm, $gd ) {
 		$jd = 1 + ( ( $days - 186 ) % 30 );
 	}
 
-	return array( 'year' => $jy, 'month' => $jm, 'day' => $jd );
+	return array(
+		'year'  => $jy,
+		'month' => $jm,
+		'day'   => $jd,
+	);
 }
 
 /**

@@ -22,30 +22,40 @@ function rayka_setup() {
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
-	add_theme_support( 'custom-logo', array(
-		'height'      => 60,
-		'width'       => 200,
-		'flex-height' => true,
-		'flex-width'  => true,
-	) );
-	add_theme_support( 'html5', array(
-		'search-form',
-		'comment-form',
-		'comment-list',
-		'gallery',
-		'caption',
-		'style',
-		'script',
-	) );
+	add_theme_support(
+		'custom-logo',
+		array(
+			'height'      => 60,
+			'width'       => 200,
+			'flex-height' => true,
+			'flex-width'  => true,
+		)
+	);
+
+	add_theme_support(
+		'html5',
+		array(
+			'search-form',
+			'comment-form',
+			'comment-list',
+			'gallery',
+			'caption',
+			'style',
+			'script',
+		)
+	);
+
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'align-wide' );
 	add_theme_support( 'editor-styles' );
 	add_editor_style( 'assets/editor.css' );
 
-	register_nav_menus( array(
-		'primary' => __( 'منوی اصلی', 'rayka' ),
-		'footer'  => __( 'منوی فوتر', 'rayka' ),
-	) );
+	register_nav_menus(
+		array(
+			'primary' => __( 'منوی اصلی', 'rayka' ),
+			'footer'  => __( 'منوی فوتر', 'rayka' ),
+		)
+	);
 
 	add_image_size( 'rayka-card', 720, 460, true );
 }
@@ -90,13 +100,13 @@ add_action( 'wp_enqueue_scripts', 'rayka_assets' );
  * پیش‌بارگذاری فونت اصلی برای سرعت بیشتر
  */
 function rayka_preload_fonts() {
-	$dir = get_template_directory_uri() . '/assets/fonts/';
-	$fonts = array( 'Vazirmatn-Regular.woff2', 'Vazirmatn-Bold.woff2' );
+	$fonts_dir = get_template_directory_uri() . '/assets/fonts/';
+	$fonts     = array( 'Vazirmatn-Regular.woff2', 'Vazirmatn-Bold.woff2' );
 
 	foreach ( $fonts as $font ) {
 		printf(
 			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
-			esc_url( $dir . $font )
+			esc_url( $fonts_dir . $font )
 		);
 	}
 }
@@ -106,15 +116,17 @@ add_action( 'wp_head', 'rayka_preload_fonts', 1 );
  * ثبت ناحیه ابزارک
  */
 function rayka_widgets_init() {
-	register_sidebar( array(
-		'name'          => __( 'ابزارک‌های کنار مقاله', 'rayka' ),
-		'id'            => 'sidebar-1',
-		'description'   => __( 'در صفحه‌های مقاله نمایش داده می‌شود.', 'rayka' ),
-		'before_widget' => '<section id="%1$s" class="widget card %2$s">',
-		'after_widget'  => '</section>',
-		'before_title'  => '<h3 class="widget-title">',
-		'after_title'   => '</h3>',
-	) );
+	register_sidebar(
+		array(
+			'name'          => __( 'ابزارک‌های کنار مقاله', 'rayka' ),
+			'id'            => 'sidebar-1',
+			'description'   => __( 'در صفحه‌های مقاله نمایش داده می‌شود.', 'rayka' ),
+			'before_widget' => '<section id="%1$s" class="widget card %2$s">',
+			'after_widget'  => '</section>',
+			'before_title'  => '<h3 class="widget-title">',
+			'after_title'   => '</h3>',
+		)
+	);
 }
 add_action( 'widgets_init', 'rayka_widgets_init' );
 
