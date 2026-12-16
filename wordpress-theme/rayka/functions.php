@@ -163,6 +163,9 @@ function rayka_fallback_menu() {
 
 /**
  * کلاس‌های بدنه
+ *
+ * @param array $classes کلاس‌های فعلی بدنه.
+ * @return array
  */
 function rayka_body_classes( $classes ) {
 	if ( is_singular() ) {
@@ -183,6 +186,11 @@ function rayka_excerpt_length() {
 }
 add_filter( 'excerpt_length', 'rayka_excerpt_length' );
 
+/**
+ * نشان «ادامه مطلب» چکیده.
+ *
+ * @return string
+ */
 function rayka_excerpt_more() {
 	return ' …';
 }

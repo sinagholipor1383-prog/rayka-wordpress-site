@@ -91,6 +91,9 @@ add_action( 'after_switch_theme', 'rayka_after_switch_theme' );
 
 /**
  * افزودن ستون نوع پروژه به لیست نمونه‌کارها در پیشخوان
+ *
+ * @param array $columns ستون‌های فعلی.
+ * @return array
  */
 function rayka_portfolio_columns( $columns ) {
 	$new = array();
@@ -104,6 +107,13 @@ function rayka_portfolio_columns( $columns ) {
 }
 add_filter( 'manage_portfolio_posts_columns', 'rayka_portfolio_columns' );
 
+/**
+ * چاپ مقدار ستون نوع پروژه.
+ *
+ * @param string $column  نام ستون.
+ * @param int    $post_id شناسه نمونه‌کار.
+ * @return void
+ */
 function rayka_portfolio_column_content( $column, $post_id ) {
 	if ( 'project_type' === $column ) {
 		$terms = get_the_terms( $post_id, 'project_type' );

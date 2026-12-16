@@ -8,7 +8,10 @@
 get_header();
 ?>
 
-<?php while ( have_posts() ) : the_post(); ?>
+<?php
+while ( have_posts() ) :
+	the_post();
+	?>
 
 	<?php rayka_page_hero( get_the_title(), get_the_excerpt() ? wp_strip_all_tags( get_the_excerpt() ) : '' ); ?>
 
@@ -23,10 +26,12 @@ get_header();
 			<div class="entry-content">
 				<?php the_content(); ?>
 				<?php
-				wp_link_pages( array(
-					'before' => '<div class="page-links">',
-					'after'  => '</div>',
-				) );
+				wp_link_pages(
+					array(
+						'before' => '<div class="page-links">',
+						'after'  => '</div>',
+					)
+				);
 				?>
 			</div>
 

@@ -30,6 +30,10 @@ function rayka_fallback_footer_links() {
 
 /**
  * سرصفحه صفحه‌های داخلی با مسیر راهنما
+ *
+ * @param string $title    عنوان صفحه.
+ * @param string $subtitle توضیح کوتاه زیر عنوان؛ اختیاری.
+ * @return void
  */
 function rayka_page_hero( $title, $subtitle = '' ) {
 	?>
@@ -299,6 +303,9 @@ function rayka_steps() {
  *
  * اگر صفحه‌ای با آن نامک ساخته نشده باشد، به صفحه اصلی برگردانده می‌شود
  * تا هرگز لینک شکسته در سایت ظاهر شود.
+ *
+ * @param string $slug نامک صفحه.
+ * @return string
  */
 function rayka_page_url( $slug ) {
 	$page = get_page_by_path( $slug );
@@ -358,6 +365,9 @@ function rayka_sanitize_map_embed( $html ) {
 
 /**
  * عدد فارسی
+ *
+ * @param int|string $number عدد لاتین.
+ * @return string
  */
 function rayka_fa_num( $number ) {
 	$en = array( '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' );
