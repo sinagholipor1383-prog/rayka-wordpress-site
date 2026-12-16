@@ -13,52 +13,65 @@ if ( ! defined( 'ABSPATH' ) ) {
  * ثبت نوع نوشته «نمونه‌کار»
  */
 function rayka_register_post_types() {
-	register_post_type( 'portfolio', array(
-		'labels' => array(
-			'name'          => __( 'نمونه‌کارها', 'rayka' ),
-			'singular_name' => __( 'نمونه‌کار', 'rayka' ),
-			'add_new'       => __( 'افزودن نمونه‌کار', 'rayka' ),
-			'add_new_item'  => __( 'افزودن نمونه‌کار جدید', 'rayka' ),
-			'edit_item'     => __( 'ویرایش نمونه‌کار', 'rayka' ),
-			'search_items'  => __( 'جستجوی نمونه‌کار', 'rayka' ),
-			'not_found'     => __( 'نمونه‌کاری یافت نشد.', 'rayka' ),
-		),
-		'public'        => true,
-		'has_archive'   => true,
-		'menu_icon'     => 'dashicons-portfolio',
-		'menu_position' => 20,
-		'supports'      => array( 'title', 'editor', 'thumbnail', 'excerpt', 'page-attributes' ),
-		'rewrite'       => array( 'slug' => 'projects', 'with_front' => false ),
-		'show_in_rest'  => true,
-	) );
+	register_post_type(
+		'portfolio',
+		array(
+			'labels'        => array(
+				'name'          => __( 'نمونه‌کارها', 'rayka' ),
+				'singular_name' => __( 'نمونه‌کار', 'rayka' ),
+				'add_new'       => __( 'افزودن نمونه‌کار', 'rayka' ),
+				'add_new_item'  => __( 'افزودن نمونه‌کار جدید', 'rayka' ),
+				'edit_item'     => __( 'ویرایش نمونه‌کار', 'rayka' ),
+				'search_items'  => __( 'جستجوی نمونه‌کار', 'rayka' ),
+				'not_found'     => __( 'نمونه‌کاری یافت نشد.', 'rayka' ),
+			),
+			'public'        => true,
+			'has_archive'   => true,
+			'menu_icon'     => 'dashicons-portfolio',
+			'menu_position' => 20,
+			'supports'      => array( 'title', 'editor', 'thumbnail', 'excerpt', 'page-attributes' ),
+			'rewrite'       => array(
+				'slug'       => 'projects',
+				'with_front' => false,
+			),
+			'show_in_rest'  => true,
+		)
+	);
 
-	register_post_type( 'testimonial', array(
-		'labels' => array(
-			'name'          => __( 'نظرات مشتریان', 'rayka' ),
-			'singular_name' => __( 'نظر مشتری', 'rayka' ),
-			'add_new_item'  => __( 'افزودن نظر جدید', 'rayka' ),
-			'edit_item'     => __( 'ویرایش نظر', 'rayka' ),
-		),
-		'public'              => false,
-		'publicly_queryable'  => false,
-		'exclude_from_search' => true,
-		'show_ui'             => true,
-		'menu_icon'           => 'dashicons-format-quote',
-		'menu_position'       => 21,
-		'supports'            => array( 'title', 'editor' ),
-	) );
+	register_post_type(
+		'testimonial',
+		array(
+			'labels'              => array(
+				'name'          => __( 'نظرات مشتریان', 'rayka' ),
+				'singular_name' => __( 'نظر مشتری', 'rayka' ),
+				'add_new_item'  => __( 'افزودن نظر جدید', 'rayka' ),
+				'edit_item'     => __( 'ویرایش نظر', 'rayka' ),
+			),
+			'public'              => false,
+			'publicly_queryable'  => false,
+			'exclude_from_search' => true,
+			'show_ui'             => true,
+			'menu_icon'           => 'dashicons-format-quote',
+			'menu_position'       => 21,
+			'supports'            => array( 'title', 'editor' ),
+		)
+	);
 
-	register_taxonomy( 'project_type', 'portfolio', array(
-		'labels' => array(
-			'name'          => __( 'نوع پروژه', 'rayka' ),
-			'singular_name' => __( 'نوع پروژه', 'rayka' ),
-		),
-		'hierarchical'      => true,
-		'public'            => true,
-		'show_admin_column' => true,
-		'rewrite'           => array( 'slug' => 'project-type' ),
-		'show_in_rest'      => true,
-	) );
+	register_taxonomy(
+		'project_type',
+		'portfolio',
+		array(
+			'labels'            => array(
+				'name'          => __( 'نوع پروژه', 'rayka' ),
+				'singular_name' => __( 'نوع پروژه', 'rayka' ),
+			),
+			'hierarchical'      => true,
+			'public'            => true,
+			'show_admin_column' => true,
+			'rewrite'           => array( 'slug' => 'project-type' ),
+			'show_in_rest'      => true,
+		)
+	);
 }
 add_action( 'init', 'rayka_register_post_types' );
 

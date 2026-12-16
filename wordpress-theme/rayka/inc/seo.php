@@ -282,12 +282,12 @@ add_filter( 'document_title_parts', 'rayka_document_title_parts' );
  *
  * اگر افزونه سئو فعال باشد، خودش این کار را انجام می‌دهد.
  *
- * @param string $output محتوای robots.txt.
- * @param bool   $public آیا سایت عمومی است.
+ * @param string $output      محتوای robots.txt.
+ * @param bool   $is_public   آیا سایت برای موتورهای جستجو باز است.
  * @return string
  */
-function rayka_robots_txt( $output, $public ) {
-	if ( ! $public || rayka_has_seo_plugin() ) {
+function rayka_robots_txt( $output, $is_public ) {
+	if ( ! $is_public || rayka_has_seo_plugin() ) {
 		return $output;
 	}
 
