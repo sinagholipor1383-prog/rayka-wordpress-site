@@ -387,4 +387,3 @@ function rayka_sanitize_percent( $value ) {
 
 	return $value;
 }
-
