@@ -1,0 +1,50 @@
+/*
+ * استایل ویرایشگر بلوک (Gutenberg)
+ *
+ * هدف: متن داخل ویرایشگر شبیه ظاهر نهایی سایت دیده شود،
+ * تا نویسنده تفاوت چیدمان را بعد از انتشار کشف نکند.
+ */
+
+.editor-styles-wrapper {
+  font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  font-size: 1rem;
+  line-height: 1.95;
+  color: #26364a;
+}
+
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4 {
+  color: #0c1a2b;
+  line-height: 1.4;
+}
+
+.editor-styles-wrapper h2 { font-size: 1.6rem; }
+.editor-styles-wrapper h3 { font-size: 1.22rem; }
+
+.editor-styles-wrapper a { color: #c9832a; }
+
+.editor-styles-wrapper blockquote {
+  border-inline-start: 4px solid #e9a13a;
+  background: #f5f7fa;
+  padding: 14px 20px;
+  margin: 1.6em 0;
+}
+
+.editor-styles-wrapper img {
+  border-radius: 12px;
+}
+
+/* چیدمان تمام‌عرض در ویرایشگر، مطابق خروجی سایت */
+.editor-styles-wrapper .wp-block {
+  max-width: 820px;
+}
+
+.editor-styles-wrapper .wp-block[data-align="wide"] {
+  max-width: 1120px;
+}
+
+.editor-styles-wrapper .wp-block[data-align="full"] {
+  max-width: none;
+}

@@ -58,16 +58,14 @@ rayka_page_hero(
 					<div class="form-row">
 						<div class="field">
 							<label for="email"><?php esc_html_e( 'ایمیل (اختیاری)', 'rayka' ); ?></label>
-							<input type="email" id="email" name="email" autocomplete="email" dir="ltr" placeholder="you@company.com">
+							<input type="email" id="email" name="email" autocomplete="email" dir="ltr" placeholder="name@example.com">
 						</div>
 						<div class="field">
 							<label for="subject"><?php esc_html_e( 'موضوع', 'rayka' ); ?></label>
 							<select id="subject" name="subject">
-								<option value="tablo"><?php esc_html_e( 'طراحی و ساخت تابلو برق', 'rayka' ); ?></option>
-								<option value="plc"><?php esc_html_e( 'اتوماسیون و PLC', 'rayka' ); ?></option>
-								<option value="install"><?php esc_html_e( 'نصب و راه‌اندازی', 'rayka' ); ?></option>
-								<option value="maintenance"><?php esc_html_e( 'نگهداری و سرویس', 'rayka' ); ?></option>
-								<option value="other"><?php esc_html_e( 'سایر', 'rayka' ); ?></option>
+								<?php foreach ( rayka_contact_subjects() as $value => $label ) : ?>
+									<option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $label ); ?></option>
+								<?php endforeach; ?>
 							</select>
 						</div>
 					</div>
@@ -78,7 +76,7 @@ rayka_page_hero(
 					</div>
 
 					<div class="field" style="display:flex;align-items:flex-start;gap:10px">
-						<input type="checkbox" id="consent" name="consent" required style="width:18px;height:18px;margin-top:6px;flex:0 0 auto">
+						<input type="checkbox" id="consent" name="consent" value="1" required style="width:18px;height:18px;margin-top:6px;flex:0 0 auto">
 						<label for="consent" style="font-weight:400;font-size:.86rem;color:#5b6b7d;margin:0">
 							<?php esc_html_e( 'اجازه می‌دهم برای پیگیری این درخواست با من تماس گرفته شود.', 'rayka' ); ?>
 						</label>
@@ -141,19 +139,8 @@ rayka_page_hero(
 				<?php endif; ?>
 
 				<div class="map-embed">
-					<?php if ( $map ) : ?>
-						<?php echo wp_kses( $map, array(
-							'iframe' => array(
-								'src'             => true,
-								'width'           => true,
-								'height'          => true,
-								'style'           => true,
-								'allowfullscreen' => true,
-								'loading'         => true,
-								'referrerpolicy'  => true,
-								'title'           => true,
-							),
-						) ); ?>
+					<?php if ( '' !== trim( (string) $map ) ) : ?>
+						<?php echo wp_kses( $map, rayka_allowed_map_html() ); ?>
 					<?php else : ?>
 						<span><?php esc_html_e( 'نقشه موقعیت در تنظیمات قالب (سفارشی‌سازی → اطلاعات تماس) اضافه می‌شود.', 'rayka' ); ?></span>
 					<?php endif; ?>

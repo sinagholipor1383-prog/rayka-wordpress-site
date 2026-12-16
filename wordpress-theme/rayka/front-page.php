@@ -38,12 +38,26 @@ $hero_text    = get_theme_mod( 'rayka_hero_text', __( 'تابلو برق، ات�
 			</ul>
 		</div>
 
-		<div class="hero-card" aria-hidden="true">
-			<div class="hero-card-row"><span><?php esc_html_e( 'زمان پاسخ‌گویی', 'rayka' ); ?></span><strong><?php esc_html_e( 'کمتر از ۲۴ ساعت', 'rayka' ); ?></strong></div>
+		<?php
+		$card_satisfied = rayka_sanitize_percent( get_theme_mod( 'rayka_card_satisfied', 96 ) );
+		$card_sat_label = get_theme_mod( 'rayka_card_sat_label', __( 'رضایت کارفرما', 'rayka' ) );
+		$card_response  = get_theme_mod( 'rayka_card_response', __( 'کمتر از ۲۴ ساعت', 'rayka' ) );
+
+		/*
+		 * آمار کارت باید قابل ویرایش باشد، ولی اعداد ثابت در HTML نباشند؛
+		 * در غیر این صورت ویرایشگر وردپرس نمی‌تواند آن‌ها را تغییر دهد.
+		 */
+		?>
+		<div class="hero-card">
+			<div class="hero-card-row"><span><?php esc_html_e( 'زمان پاسخ‌گویی', 'rayka' ); ?></span><strong><?php echo esc_html( $card_response ); ?></strong></div>
 			<div class="hero-card-row"><span><?php esc_html_e( 'پروژه‌های تحویل‌شده', 'rayka' ); ?></span><strong><?php echo esc_html( get_theme_mod( 'rayka_stat2_number', '۱۸۰+' ) ); ?></strong></div>
-			<div class="hero-card-row"><span><?php esc_html_e( 'رضایت کارفرما', 'rayka' ); ?></span><strong>۹۶٪</strong></div>
-			<div class="hero-card-bar"><i style="width:96%"></i></div>
-			<p class="hero-card-note"><?php esc_html_e( 'نتیجه نظرسنجی سالانه از کارفرمایان پروژه‌ها', 'rayka' ); ?></p>
+			<?php if ( $card_sat_label ) : ?>
+				<div class="hero-card-row"><span><?php echo esc_html( $card_sat_label ); ?></span><strong><?php echo esc_html( rayka_fa_num( $card_satisfied ) . '٪' ); ?></strong></div>
+				<div class="hero-card-bar" role="img" aria-label="<?php echo esc_attr( sprintf( '%s: %s%%', $card_sat_label, $card_satisfied ) ); ?>">
+					<i style="width:<?php echo esc_attr( $card_satisfied ); ?>%"></i>
+				</div>
+				<p class="hero-card-note"><?php esc_html_e( 'نتیجه نظرسنجی سالانه از کارفرمایان پروژه‌ها', 'rayka' ); ?></p>
+			<?php endif; ?>
 		</div>
 	</div>
 </section>

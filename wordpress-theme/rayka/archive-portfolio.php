@@ -7,8 +7,10 @@
 
 get_header();
 
+$rayka_archive_title = wp_strip_all_tags( get_the_archive_title() );
+
 rayka_page_hero(
-	post_type_archive_title( '', false ) ? post_type_archive_title( '', false ) : __( 'نمونه‌کارها', 'rayka' ),
+	'' !== $rayka_archive_title ? $rayka_archive_title : __( 'نمونه‌کارها', 'rayka' ),
 	__( 'برخی از پروژه‌هایی که برای کارخانه‌ها و واحدهای تولیدی اجرا کرده‌ایم.', 'rayka' )
 );
 ?>

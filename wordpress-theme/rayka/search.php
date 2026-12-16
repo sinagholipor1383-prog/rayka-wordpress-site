@@ -7,6 +7,8 @@
 
 get_header();
 
+global $wp_query;
+
 rayka_page_hero(
 	sprintf(
 		/* translators: %s: عبارت جستجو */

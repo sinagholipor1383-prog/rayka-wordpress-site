@@ -63,7 +63,12 @@ function rayka_register_post_types() {
 add_action( 'init', 'rayka_register_post_types' );
 
 /**
- * یک‌بار flush کردن پیوندهای یکتا هنگام فعال‌سازی قالب
+ * یک‌بار flush کردن پیوندهای یکتا هنگام فعال‌سازی قالب.
+ *
+ * بدون این، ساختار /projects/ تا اولین بازدید تنظیمات → پیوندهای یکتا
+ * خطای ۴۰۴ می‌دهد.
+ *
+ * @return void
  */
 function rayka_after_switch_theme() {
 	rayka_register_post_types();
