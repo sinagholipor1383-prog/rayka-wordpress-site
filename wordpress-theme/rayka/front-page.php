@@ -170,7 +170,10 @@ $rayka_portfolio_query = new WP_Query(
 			</header>
 
 			<div class="grid-3">
-				<?php while ( $rayka_portfolio_query->have_posts() ) : $rayka_portfolio_query->the_post(); ?>
+				<?php
+				while ( $rayka_portfolio_query->have_posts() ) :
+					$rayka_portfolio_query->the_post();
+					?>
 					<article class="project-card">
 						<a class="project-thumb" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
 							<?php
@@ -222,7 +225,10 @@ $rayka_testimonials = new WP_Query(
 			</header>
 
 			<div class="grid-3">
-				<?php while ( $rayka_testimonials->have_posts() ) : $rayka_testimonials->the_post(); ?>
+				<?php
+				while ( $rayka_testimonials->have_posts() ) :
+					$rayka_testimonials->the_post();
+					?>
 					<blockquote class="quote">
 						<?php echo wp_kses_post( wpautop( get_the_content() ) ); ?>
 						<footer><?php the_title(); ?></footer>
@@ -254,7 +260,10 @@ $rayka_posts_query = new WP_Query(
 			</header>
 
 			<div class="grid-3">
-				<?php while ( $rayka_posts_query->have_posts() ) : $rayka_posts_query->the_post(); ?>
+				<?php
+				while ( $rayka_posts_query->have_posts() ) :
+					$rayka_posts_query->the_post();
+					?>
 					<article class="card">
 						<div class="post-meta">
 							<span><?php echo esc_html( rayka_jalali_date( get_post_timestamp() ) ); ?></span>

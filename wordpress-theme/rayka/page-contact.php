@@ -27,7 +27,10 @@ rayka_page_hero(
 		<div class="contact-grid">
 
 			<div class="form-card">
-				<?php while ( have_posts() ) : the_post(); ?>
+				<?php
+				while ( have_posts() ) :
+					the_post();
+					?>
 					<?php if ( trim( get_the_content() ) ) : ?>
 						<div class="entry-content" style="margin-bottom:22px">
 							<?php the_content(); ?>
