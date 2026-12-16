@@ -416,8 +416,8 @@ function rayka_gregorian_to_jalali( $gy, $gm, $gd ) {
 	$days %= 1461;
 
 	if ( $days > 365 ) {
-		$jy  += intdiv( $days - 1, 365 );
 		--$days;
+		$jy   += intdiv( $days, 365 );
 		$days %= 365;
 	}
 
