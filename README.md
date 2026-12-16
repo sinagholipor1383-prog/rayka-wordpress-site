@@ -166,6 +166,20 @@ WordPress calls, and `tests/bootstrap.php` stubs the few functions those files
 reference. Anything that genuinely needs WordPress or a browser is listed in
 [`docs/TESTING.md`](docs/TESTING.md) as not covered by CI.
 
+## Releasing
+
+A release happens when the version changes, and is driven by
+`.github/workflows/release.yml`:
+
+- Either bump `Version` in `wordpress-theme/rayka/style.css` (together with
+  `RAYKA_VERSION` in `functions.php` and `Stable tag` in `README.txt`) and
+  push to `main`, or push a `v*` tag.
+- The workflow re-runs the full check suite, fails if the three version
+  strings disagree, builds `rayka.zip` and opens a **draft** release with the
+  ZIP attached and `docs/RELEASE-NOTES-<tag>.md` as the body.
+- The draft is not public until you publish it on the Releases page.
+- A version that already has a release is never touched.
+
 ## Contributing
 
 Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, coding standards and what a good pull request looks like.
